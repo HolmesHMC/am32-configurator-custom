@@ -5,8 +5,8 @@ Site is **UP** again as of 2026-09-01 15:32Z. It had been dead for weeks:
 Traefik had no router for the host, so everything 404'd at the proxy while
 `am32.ca` on the same IP (138.199.169.142) stayed fine.
 
-Fix is live on `origin/master` — `19bf09d` (retired am32.ca S3 backend replaced
-with its public HTTP API) and `06bb324` (build pinned, `restart: unless-stopped`
+Fix is live on `origin/master` — `047edf9` (retired am32.ca S3 backend replaced
+with its public HTTP API) and `2134c6f` (build pinned, `restart: unless-stopped`
 added). The AM32 host rebuilt on its own within ~25 min of the push. No
 maintainer was involved, and none is needed.
 
@@ -41,8 +41,9 @@ are `PREFIX=holmes-` / `DOMAIN=holmes.am32.ca` (upstream's `""` / `am32.ca`
 would collide with the main site); a host-side `.env` still overrides both.
 
 ## Follow-ups (not blocking)
-- `package-lock.json` (npm) is still committed alongside `yarn.lock`. Inert for
-  the Docker build, but a third lockfile in a repo that already had two
-  disagreeing ones. Recommend deleting.
+- `package-lock.json` (npm) is still committed next to `yarn.lock`: inert for Docker; recommend deleting.
+- HEAD (checked 2026-11-13): master `4383b67` = origin/master. History rewritten 11-06 (Hob Bot → John Holmes);
+  IDs in these notes are the post-rewrite ones (047edf9 / 2134c6f are on master).
 - Fork is ~6 months behind `am32-firmware/am32-configurator`. Do not blind-merge:
   upstream added Prisma + MariaDB and rewrote the 4-way protocol layer.
+- Power-cut-safe flash order (idea, 2026-11-02): blank the first app page, write the rest, write the vector page last, so an interrupted flash stays in the bootloader. In the TrailLink app (`am32WritePlan`, protocol 3+ bootloaders only). Not found by keyword here; check the official configurator, then propose upstream (write-up or PR) once a real power cut mid-flash passes on the bench. Public repo: Holmes approves first.

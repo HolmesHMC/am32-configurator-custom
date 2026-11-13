@@ -1,6 +1,6 @@
 # PROGRESS — AM32 Configurator (Holmes Hobbies fork)
 
-## 2026-09-01 — outage triage + deployment de-rot (uncommitted; HEAD `07a73b8`)
+## 2026-09-01 — outage triage + deployment de-rot (uncommitted; HEAD `ff03e03`)
 
 ### Symptom
 `https://holmes.am32.ca/` returned `404 page not found` as `text/plain` with
@@ -76,14 +76,14 @@ vars, volumes or secrets required.
 ## 2026-09-01 10:26 CDT — deployment fix pushed
 
 - Ran `workspace/push-am32-configurator.sh`; all preflight guards passed.
-- Pushed 3 commits: `19bf09d`, `06bb324`, `8097380`.
-- Verified `origin/master` matches local HEAD `8097380`; remote URL remained clean.
+- Pushed 3 commits: `047edf9`, `2134c6f`, `874b3f0`.
+- Verified `origin/master` matches local HEAD `874b3f0`; remote URL remained clean.
 - Site still requires the AM32 host maintainer to run
   `git pull && docker compose up -d --build`; pushing alone does not deploy.
 
 ## 2026-09-01 15:32Z — site recovered, no maintainer needed
 
-Pushed `12ec3bf`..`8097380` at 15:05Z. By 15:32Z `holmes.am32.ca` was serving
+Pushed `8509a9e`..`874b3f0` at 15:05Z. By 15:32Z `holmes.am32.ca` was serving
 again. Nobody touched the host.
 
 **This corrects a wrong conclusion from the triage above.** I checked both repos
@@ -111,3 +111,23 @@ commits could still strand it silently.
 
 The drafted ask to the maintainer (`workspace/am32-maintainer-ask.md`) was not
 sent and is not needed.
+
+## 2026-11-06 — history rewrite (author name)
+
+Every commit authored or committed as "Holmes Hob Bot" (both e-mail forms) now shows
+"John Holmes <holmeshobbot@holmeshobbies.com>". Done with `git filter-repo --mailmap` on a
+mirror, then a force-push of `master` and `patch-1` with `--force-with-lease`. File trees
+are identical (master tree `6acfc7d`); only commit IDs changed: master `1da5156` → `4383b67`,
+patch-1 `ac02452` → `2399b5a`. Commit IDs quoted in these notes were mapped to the new ones
+(`19bf09d`→`047edf9`, `06bb324`→`2134c6f`, `07a73b8`→`ff03e03`, `12ec3bf`→`8509a9e`,
+`8097380`→`874b3f0`). Any other clone must be re-synced (`git fetch` + `git reset` to
+`origin/master`); this one was. holmes.am32.ca answered 302 → /configurator → 200 afterwards.
+Old IDs may still resolve on GitHub until its cleanup runs.
+
+## 2026-11-13 — doc cleanup (docs only, no git change)
+- Checked: master `4383b67` = origin/master. `047edf9` and `2134c6f` are post-rewrite IDs on master (`git branch
+  --contains`), so RESTART's references stand; added a HEAD line to RESTART.
+- PROJECT.md Next Step 1 (commit/push/rebuild the fix) marked DONE (2026-09-01 entries); Next Step 2 notes the
+  restart policy already in docker-compose.yml. `package-lock.json` is still tracked (Next Step 3 open).
+- Working tree already carried uncommitted doc edits to PROGRESS.md / RESTART.md (ID mapping, 11-06 entry) before
+  this pass; left uncommitted. Nothing pushed (push = production deploy).

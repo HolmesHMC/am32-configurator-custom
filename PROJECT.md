@@ -68,8 +68,9 @@ deployed as a Docker container on the AM32 host behind Traefik, served at
 
 ## Next Steps
 
-1. Get the fix committed, pushed, and rebuilt on the host — see RESTART.md.
-2. Add a `restart: unless-stopped` equivalent check / uptime ping so a silent
+1. ~~Get the fix committed, pushed, and rebuilt on the host~~ DONE 2026-09-01 (`047edf9`, `2134c6f`; site
+   recovered 15:32Z, PROGRESS.md).
+2. (`restart: unless-stopped` is in docker-compose.yml since `2134c6f`.) Add an uptime check / ping so a silent
    disappearance is noticed in hours, not months.
 3. Delete `package-lock.json` (dead weight).
 4. Port the Inrunner / Outrunner / Micro presets to the TrailLink phone app so
