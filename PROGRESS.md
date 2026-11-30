@@ -131,3 +131,19 @@ Old IDs may still resolve on GitHub until its cleanup runs.
   restart policy already in docker-compose.yml. `package-lock.json` is still tracked (Next Step 3 open).
 - Working tree already carried uncommitted doc edits to PROGRESS.md / RESTART.md (ID mapping, 11-06 entry) before
   this pass; left uncommitted. Nothing pushed (push = production deploy).
+
+## 2026-11-30 — doc layout (docs only, not pushed)
+- RESTART.md brought to fixed sections (TL;DR, Not proven, Ready for
+  Holmes, Next step, Orientation); "How this deploys" kept as its own section, with the deployment notes under
+  it. Follow-ups sorted under TL;DR / Ready for Holmes, as written. Found: local master `366da8f` is one docs
+  commit ahead of `origin/master` `4383b67` (no fetch).
+- Moved out of RESTART.md, as written (the 09-01 recovery check, already in the 09-01 entries above):
+
+Verified live after recovery
+`/` 302 → `/configurator` · `/configurator`, `/downloads`, `/download`
+all 200 · `/api/files?prereleases` returns 5 sections with absolute
+am32.ca URLs · `/eeprom` 200 (15,847 bytes) · TrailLink APK 26,329,728 bytes
+with the correct APK content-type.
+
+- PROJECT.md untouched. No docs/ folder here.
+- Next: unchanged (RESTART.md "Next step").
