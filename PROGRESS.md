@@ -147,3 +147,19 @@ with the correct APK content-type.
 
 - PROJECT.md untouched. No docs/ folder here.
 - Next: unchanged (RESTART.md "Next step").
+
+## 2026-12-05 — connect fix for old F031 bootloaders (commit `e087f11`)
+- Report (Holmes): a CrawlMaster HV put back on stock 1.88 would not connect on the site until the desktop
+  configurators had been used on it first; not the first unit to need that.
+- Found: the ESC's app area and settings page were byte-identical before and after that routine, so nothing on
+  the ESC changes. `Direct.init()` first sets the address to `eepromOffset - 32` (firmware name, 0x7BE0 on the
+  F031). The old bootloader (ID `34 37 31 64 1F 06 06 01 30`) refuses that until the settings page (0x7C00) has
+  been read once in the same bootloader session; `init()` then returned nothing and the connect gave up.
+  Measured on the unit: 0x7BE0 refused twice, 4 bytes read at 0x7C00, 0x7BE0 accepted. The state resets when
+  the bootloader is re-entered.
+- Change: on a refused name address, `init()` sets the address to `eepromOffset`, reads 4 bytes, and asks
+  again. Bootloaders that accept the first request take the same path as before.
+- Verified: eslint on the file (0 errors), `nuxt build` under Node 22.22.0 (the local node_modules were built
+  for Node 22; Node 20 fails on better-sqlite3, unrelated). NOT verified: a browser connect to a real ESC.
+- Why two desktop configurators seemed to be needed is not explained; one settings read should be enough.
+- Next: Holmes tries the live site on an old-bootloader unit straight after a power cycle.

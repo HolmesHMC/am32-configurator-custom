@@ -34,7 +34,8 @@ deployed as a Docker container on the AM32 host behind Traefik, served at
 | Compose defaults | `PREFIX=holmes-`, `DOMAIN=holmes.am32.ca` | upstream's defaults would claim am32.ca |
 | Base image | `node:24-bookworm` | pinned; `node:lts` moved to 24.20.0 on 2026-08-27 |
 | Package manager | `yarn@4.12.0` via corepack | `packageManager` field is the pin |
-| Verified build | Node 20.20.2 and 24.20.0, 2026-09-01 | `yarn install --immutable` + `yarn build` |
+| Verified build | Node 20.20.2 and 24.20.0, 2026-09-01; Node 22.22.0, 2026-12-05 (`nuxt build` only) | `yarn install --immutable` + `yarn build` |
+| Old F031 bootloader (ID `471d`, CrawlMaster HV/V2) | refuses SetAddress `eepromOffset - 32` (0x7BE0) until a read at `eepromOffset` (0x7C00) | measured on a CM HV 2026-12-05; `Direct.init()` reads 4 bytes there and retries |
 | Fork point from upstream | `9acfce6` = upstream `6f8315d` (2026-03-02) | last `am32-firmware:master` merge |
 
 ## Rules

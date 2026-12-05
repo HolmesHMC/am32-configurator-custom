@@ -9,8 +9,8 @@ Fix is live on `origin/master` — `047edf9` (retired am32.ca S3 backend replace
 with its public HTTP API) and `2134c6f` (build pinned, `restart: unless-stopped`
 added). The AM32 host rebuilt on its own within ~25 min of the push. No
 maintainer was involved, and none is needed.
-- HEAD (checked 2026-11-13): master `4383b67` = origin/master. History rewritten 11-06 (Hob Bot → John Holmes);
-  IDs in these notes are the post-rewrite ones (047edf9 / 2134c6f are on master).
+- 2026-12-05: connect fix for old F031 bootloaders (CrawlMaster HV/V2) in `src/communication/direct.ts`, commit
+  `e087f11`. Built locally; not yet tried in a browser against a real ESC. HEAD: master `e087f11` (IDs 047edf9 / 2134c6f are on master).
 - Fork is ~6 months behind `am32-firmware/am32-configurator`. Do not blind-merge:
   upstream added Prisma + MariaDB and rewrote the 4-way protocol layer.
 
@@ -33,7 +33,7 @@ would collide with the main site); a host-side `.env` still overrides both.
 
 ## Not proven
 - Why the container stopped in August 2026 (PROGRESS.md 2026-09-01: needs host access).
-- The HEAD line above is the 11-13 check. On 11-30 local master is `366da8f`, one docs commit ahead of the local `origin/master` ref `4383b67`; the remote was not fetched.
+- The old-bootloader connect fix against real hardware in a browser (PROGRESS.md 2026-12-05).
 
 ## Ready for Holmes
 - Every push (a push to `master` deploys to production, see above).
