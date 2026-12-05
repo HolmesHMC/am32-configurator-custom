@@ -114,7 +114,17 @@ export class Direct {
             const eepromOffset = mcu.getEepromOffset();
 
             try {
-                const fileNameAddress = await this.writeCommand(DIRECT_COMMANDS.cmd_SetAddress, eepromOffset - 32);
+                let fileNameAddress = await this.writeCommand(DIRECT_COMMANDS.cmd_SetAddress, eepromOffset - 32);
+                if (fileNameAddress?.at(0) !== DIRECT_RESPONSES.GOOD_ACK) {
+                    // Old F031 bootloaders refuse this address until the settings page
+                    // has been read once: read 4 bytes there, then ask again.
+                    const unlock = await this.writeCommand(DIRECT_COMMANDS.cmd_SetAddress, eepromOffset);
+                    if (unlock?.at(0) === DIRECT_RESPONSES.GOOD_ACK) {
+                        await delay(200);
+                        await this.writeCommand(DIRECT_COMMANDS.cmd_ReadFlash, 0, new Uint8Array([4]));
+                        fileNameAddress = await this.writeCommand(DIRECT_COMMANDS.cmd_SetAddress, eepromOffset - 32);
+                    }
+                }
                 if (fileNameAddress?.at(0) === DIRECT_RESPONSES.GOOD_ACK) {
                     await delay(200);
 
